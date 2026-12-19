@@ -1,0 +1,76 @@
+{
+  "aid": "bringnoise.com",
+  "name": "Noise",
+  "description": "Noise is the podcast audience platform. Its public API reads podcast shows, episodes, people and fan votes, and searches what was said on podcasts in speaker-labelled, timed transcripts. No key and no account for reads.",
+  "url": "https://bringnoise.com/apis.json",
+  "image": "https://bringnoise.com/icon-512.png",
+  "specificationVersion": "0.19",
+  "tags": [
+    "podcasts",
+    "transcripts",
+    "search",
+    "speech",
+    "media",
+    "open data"
+  ],
+  "apis": [
+    {
+      "aid": "bringnoise.com:noise-api",
+      "name": "Noise API",
+      "description": "Search podcast transcripts by words and meaning, read full transcripts with named speakers, look up shows, episodes and people, find similar shows. Answers carry a page link and a quote line for citing.",
+      "humanURL": "https://bringnoise.com/docs",
+      "baseURL": "https://api.bringnoise.com/v1",
+      "image": "https://bringnoise.com/icon-512.png",
+      "tags": [
+        "podcasts",
+        "transcripts",
+        "search"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://bringnoise.com/openapi.json"
+        },
+        {
+          "type": "x-openapi",
+          "url": "https://bringnoise.com/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://bringnoise.com/docs"
+        },
+        {
+          "type": "x-llms-txt",
+          "url": "https://bringnoise.com/llms.txt"
+        },
+        {
+          "type": "x-mcp-server",
+          "url": "https://api.bringnoise.com/mcp",
+          "data": "Streamable HTTP, read-only, no key"
+        },
+        {
+          "type": "x-api-catalog",
+          "url": "https://api.bringnoise.com/.well-known/api-catalog"
+        },
+        {
+          "type": "x-status",
+          "url": "https://api.bringnoise.com/health"
+        },
+        {
+          "type": "x-authentication",
+          "data": "none for reads"
+        },
+        {
+          "type": "x-cors",
+          "data": "yes, for reads"
+        }
+      ]
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "Noise",
+      "url": "https://bringnoise.com/docs"
+    }
+  ]
+}

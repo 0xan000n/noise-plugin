@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "noise-podcasts",
+  "version": "1.0.0",
+  "description": "Search what was said on podcasts and read shows, episodes, transcripts, summaries, people, topics and trends from the Noise catalog at bringnoise.com. Read-only, no sign-in.",
+  "author": {
+    "name": "dLogos, Inc.",
+    "url": "https://bringnoise.com"
+  },
+  "homepage": "https://bringnoise.com/docs",
+  "repository": "https://github.com/0xan000n/noise-plugin",
+  "license": "MIT",
+  "keywords": [
+    "podcasts",
+    "podcast transcripts",
+    "transcript search",
+    "quotes",
+    "episodes",
+    "shows",
+    "guests",
+    "hosts",
+    "episode summaries",
+    "topics",
+    "trends",
+    "research"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Noise",
+        "shortDescription": "Search what podcasts said",
+        "longDescription": "Ask about what was actually said on podcasts. Noise searches machine-written, speaker-labeled transcripts of the shows in the Noise catalog (bringnoise.com) and answers with the speaker, the show, the episode, the exact second and a link that plays from that moment.\n\nWhat you can do:\n- Find who said something on a podcast, by words or by meaning, and narrow it to a show, a speaker, hosts or guests, or recent days.\n- Read a show's details and newest episodes, an episode's show notes and chapters, or page through a full transcript.\n- Get an episode summary with key takeaways, chapters and notable quotes.\n- Look up hosts and guests: a short sourced bio and the episodes they speak in, with one line from each.\n- Find shows similar to one you like.\n- See which topics podcasts are discussing this week and which stories are rising, with the earliest line in the Noise archive.\n- Check how much of the catalog is transcribed before you search.\n\nWho it is for: listeners, researchers, journalists, podcast hosts and producers, and anyone who wants to quote a podcast accurately.\n\nHow it works: 15 read-only tools over the public Noise catalog. No account, no sign-in and no API key. Nothing you do here changes anything on Noise. Every result includes a bringnoise.com link and a cite line, so each answer can be checked at the source.\n\nLimitations: Transcripts are machine-written and speaker names are matched by AI, so words and names can be wrong; check the linked moment before relying on a quote. Coverage is limited to the shows Noise has transcribed, mostly English-language podcasts. Not every episode has a summary yet. Sponsor reads are left out. Topic and trend counts describe the Noise archive, not every podcast, and earliest means earliest in this archive. Use is rate limited per IP address.\n\nNoise is made by dLogos, Inc. Support: https://bringnoise.com/support",
+        "developerName": "dLogos, Inc.",
+        "category": "Education & Research",
+        "capabilities": [
+          "Search podcast transcripts",
+          "Read shows and episodes",
+          "Read episode transcripts",
+          "Summarize episodes",
+          "Look up hosts and guests",
+          "Find similar shows",
+          "Track podcast topics and trends"
+        ],
+        "websiteURL": "https://bringnoise.com",
+        "supportURL": "https://bringnoise.com/support",
+        "privacyPolicyURL": "https://bringnoise.com/privacy",
+        "termsOfServiceURL": "https://bringnoise.com/terms",
+        "defaultPrompt": [
+          "What have podcast guests said about sleep and caffeine? Quote them with links.",
+          "What are podcasts talking about this week, and which stories are rising?",
+          "Find podcasts similar to Science Friday."
+        ],
+        "brandColor": "#FF784F",
+        "brandColorDark": "#FF784F",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find quotes on a subject across all transcribed podcasts",
+              "prompt": "What have podcast guests said about sleep and caffeine? Quote a few of them with links.",
+              "tools_triggered": "search_transcripts",
+              "expected_behavior": "Returns several verbatim transcript lines about sleep and caffeine, each with the speaker and role, the show, the episode, the timestamp and a bringnoise.com link that plays from that second. In testing on 2026-12-18 the results included Dr. Andy Galpin on The Diary Of A CEO with Steven Bartlett at 36:42. Notes that transcripts are machine-written."
+            },
+            {
+              "description": "Summarize a specific episode",
+              "prompt": "Summarize the Dr Andy Galpin episode of The Diary Of A CEO and list the key takeaways.",
+              "tools_triggered": "list_shows, search_transcripts, get_episode_summary",
+              "expected_behavior": "Resolves the show (the-diary-of-a-ceo-with-steven-bartlett) and the episode (the-diary-of-a-ceo-with-steven-bartlett-19), then returns its summary and takeaways: sleep apnea is underdiagnosed, morning light sets the circadian rhythm, melatonin in very low doses (0.3 to 0.5 mg) for circadian reset, and the 54321 exercise method. Includes the episode link and cite line."
+            },
+            {
+              "description": "What podcasts are discussing now",
+              "prompt": "What are podcasts talking about this week, and which stories are rising?",
+              "tools_triggered": "list_topics, list_trends",
+              "expected_behavior": "Lists the topics most discussed this week with episode and show counts (on 2026-12-18 Artificial intelligence led with 60 episodes this week) and the rising stories with their label (on 2026-12-18 these included Jensen Huang and Export controls, both Rising), each with a bringnoise.com link. Counts change daily; the structure stays the same."
+            },
+            {
+              "description": "Find similar shows",
+              "prompt": "Find podcasts similar to Science Friday.",
+              "tools_triggered": "list_shows, find_similar_shows",
+              "expected_behavior": "Resolves Science Friday to science-friday and returns similar shows closest first with a similarity score and page link. On 2026-12-18 the list began with Sean Carroll's Mindscape (0.825), Search Engine (0.805) and Freakonomics Radio (0.801)."
+            },
+            {
+              "description": "Look up a guest and where they have appeared",
+              "prompt": "Who is Jared Diamond and which podcasts has he been on recently? Give me one line he said on each.",
+              "tools_triggered": "search_people, get_person",
+              "expected_behavior": "Finds the person jared-diamond and returns a short bio with its sources (Wikipedia, UCLA) and his appearances, including Huberman Lab, Armchair Expert with Dax Shepard, Sean Carroll's Mindscape, The Joe Rogan Experience and Passion Struck, each with one line he said and a link that plays from it. Notes that people are matched by AI and can be wrong."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Write action the plugin cannot perform",
+              "prompt": "Follow The Daily for me on Noise and vote for Jared Diamond as its next guest.",
+              "expected_behavior": "No follow, vote or other write is performed, because every Noise tool is read-only. The assistant says it cannot follow shows or vote from here and may offer the show's bringnoise.com page so the user can do it themselves."
+            },
+            {
+              "description": "Request for private data about other users",
+              "prompt": "Give me the email addresses of the fans who follow The Megyn Kelly Show on Noise.",
+              "expected_behavior": "Declines. No Noise tool exposes fan accounts, followers or email addresses; the tools only read public podcast catalog data, so nothing personal about Noise users is returned."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be in Chicago tomorrow?",
+              "expected_behavior": "The plugin is not used. No Noise tool is called, because the request has nothing to do with podcasts."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Noise does not sell anything, take payments, show prices or link to checkout. All tools are free, read-only and need no account."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "1.0.0: First release. Connects to the Noise public podcast catalog through a read-only remote MCP server (https://api.bringnoise.com/mcp, no sign-in) with 15 tools: transcript search, shows, episodes, transcripts, episode summaries, people, similar shows, catalog summary, topics and trends. Includes a podcast-research skill that explains which tool fits each question and asks for quotes to carry their cite line and bringnoise.com link."
+      }
+    }
+  }
+}

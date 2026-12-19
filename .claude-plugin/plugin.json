@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "noise-podcasts",
+  "displayName": "Noise",
+  "version": "1.0.0",
+  "description": "Search podcast transcripts, topics and trends; read shows, episodes and guests. Read-only, no key.",
+  "author": {
+    "name": "dLogos, Inc.",
+    "url": "https://bringnoise.com"
+  },
+  "homepage": "https://bringnoise.com/docs",
+  "repository": "https://github.com/0xan000n/noise-plugin",
+  "license": "MIT",
+  "keywords": ["podcasts", "podcast transcripts", "transcript search", "quotes", "episodes", "shows", "guests", "topics", "trends", "research", "mcp"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://bringnoise.com/docs/mcp",
+  "supportUrl": "https://bringnoise.com/support",
+  "privacyPolicyUrl": "https://bringnoise.com/privacy",
+  "termsOfServiceUrl": "https://bringnoise.com/terms"
+}

@@ -1,0 +1,21 @@
+# Noise plugin
+
+> Plugin, extension and skill bundle for Noise (bringnoise.com), made by dLogos, Inc. It connects AI assistants to the Noise remote MCP server so they can search podcast transcripts, topics and trends, and read shows, episodes and guests. Read-only, no key.
+
+The MCP server is https://api.bringnoise.com/mcp (Streamable HTTP, no auth, 15 read-only tools). Its MCP Registry name is com.bringnoise/noise.
+
+## This repository
+
+- [README.md](README.md): what Noise is, the 15 tools, and install steps for Claude Code, Claude.ai, ChatGPT, Codex, Gemini CLI, VS Code, Cursor, Windsurf, Replit and the OpenAI Responses API
+- [skills/podcast-research/SKILL.md](skills/podcast-research/SKILL.md): which tool fits each question, and how to quote and link results
+- [.mcp.json](.mcp.json): MCP config for Claude Code and Codex
+- [mcp.json](mcp.json) and [plugin.json](plugin.json): portable Agent Plugins manifests (agent-plugins.org)
+- [gemini-extension.json](gemini-extension.json) and [GEMINI.md](GEMINI.md): Gemini CLI extension
+- [apis.json](apis.json): API index for the REST API
+
+## Noise
+
+- [Full llms.txt](https://bringnoise.com/llms.txt): the site, addresses, citing rules and the API
+- [MCP setup](https://bringnoise.com/docs/mcp): tools and limits
+- [API docs](https://bringnoise.com/docs) and [OpenAPI 3.1 spec](https://bringnoise.com/openapi.json)
+- [Support](https://bringnoise.com/support), [Privacy](https://bringnoise.com/privacy), [Terms](https://bringnoise.com/terms)

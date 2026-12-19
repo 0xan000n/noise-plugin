@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "bringnoise",
+  "description": "Noise plugins from dLogos, Inc. (bringnoise.com).",
+  "owner": {
+    "name": "dLogos, Inc.",
+    "url": "https://bringnoise.com"
+  },
+  "plugins": [
+    {
+      "name": "noise-podcasts",
+      "source": "./",
+      "description": "Search podcast transcripts, topics and trends; read shows, episodes and guests. Read-only, no key.",
+      "category": "research",
+      "tags": ["podcasts", "transcripts", "search", "mcp"],
+      "homepage": "https://bringnoise.com/docs"
+    }
+  ]
+}
