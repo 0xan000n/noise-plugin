@@ -4,7 +4,7 @@ Search podcast transcripts, topics and trends; read shows, episodes and guests. 
 
 [Noise](https://bringnoise.com) is a podcast transcript and catalog product made by dLogos, Inc. It keeps speaker-labeled, time-coded transcripts of podcast episodes, with the shows, episodes, hosts and guests around them. This repository connects AI assistants to Noise through its remote MCP server, and adds a skill that tells the assistant which tool fits each question and how to quote the results.
 
-- MCP server: `https://api.bringnoise.com/mcp` (Streamable HTTP, no auth, 15 read-only tools)
+- MCP server: `https://api.bringnoise.com/mcp` (Streamable HTTP, no auth, 14 read-only tools)
 - MCP Registry name: `com.bringnoise/noise`
 - Docs: https://bringnoise.com/docs/mcp
 - REST API: https://bringnoise.com/docs ([OpenAPI 3.1](https://bringnoise.com/openapi.json), [apis.json](https://bringnoise.com/apis.json), [llms.txt](https://bringnoise.com/llms.txt))
@@ -13,16 +13,15 @@ Every answer carries a bringnoise.com link and a cite line, so each quote can be
 
 ## Tools
 
-All 15 tools are read-only. None of them follow, vote, post or change anything.
+All 14 tools are read-only. None of them follow, vote, post or change anything. They return moments, summaries and links, not whole transcripts: an episode's full transcript is on its bringnoise.com page, linked as `transcriptPage`.
 
 | Tool | Title | What it does |
 | --- | --- | --- |
-| `search_transcripts` | Search podcast transcripts | Find moments in podcast episodes where something was said, by words and by meaning. |
+| `search_transcripts` | Search podcast transcripts | Find moments in podcast episodes where something was said, by words and by meaning, across every show or inside one show or episode. |
 | `list_shows` | List podcast shows | Shows on Noise, optionally filtered by a word in the name, tagline, category, topics or host names. |
 | `get_show` | Get a podcast show | One show: hosts (with their person page when Noise has one), about text, category, topics, official links, how many episodes Noise has and the 10 newest with links. |
 | `list_episodes` | List a show's episodes | Episodes of one show, newest first, with release date, length, guests, page link and cite line. |
 | `get_episode` | Get a podcast episode | One episode: show, release date, length, guests, the show notes text, chapters with links that play from each chapter, page link and cite line. |
-| `get_transcript` | Read an episode transcript | A page of an episode's machine-written transcript: timed lines with the speaker's name and role when known, each with a link that plays from that line. |
 | `get_episode_summary` | Get an episode summary | What an episode is about, from its transcript: summary, key takeaways, chapters, notable quotes (each with a link that plays from it), the speakers, and the people, companies and topics mentioned most. |
 | `search_people` | Search people heard on podcasts | Hosts and guests who speak on shows on Noise: name, one-line headline, the shows they are heard on, how many episodes, when last heard, and their person page. |
 | `get_person` | Get a person heard on podcasts | One person: headline, a short bio with its sources, official links, photo with credit, and every episode they speak in with one line they said there (link plays from it). |
@@ -177,7 +176,7 @@ Use the URL `https://api.bringnoise.com/mcp` with the Streamable HTTP transport 
 - Coverage is limited to the shows Noise has transcribed, mostly English-language podcasts. Use `get_catalog_summary` to see what is covered.
 - Not every episode has a summary yet. Sponsor reads are left out.
 - Topic and trend counts describe the Noise archive, not every podcast. "Earliest" means earliest in this archive.
-- Rate limits per address: 120 MCP calls a minute, 20 transcript searches and 60 transcript or summary reads a minute. Over a limit the server answers with a wait time.
+- Rate limits per address: 120 MCP calls a minute, 20 transcript searches and 60 episode summaries a minute. Over a limit the server answers with a wait time.
 
 ## Support
 
