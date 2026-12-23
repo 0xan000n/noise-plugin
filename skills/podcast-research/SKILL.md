@@ -9,7 +9,8 @@ The Noise tools read the public Noise podcast catalog at bringnoise.com. They ar
 
 ## Pick the tool
 
-- Who said something, or what was said about a subject: `search_transcripts`. Narrow with `show`, `episode`, `speaker`, `role` (host or guest) or `days` when the user names them.
+- An open question to research: `search` finds moments, episodes, shows and people in one go; `fetch` reads the results worth it (an excerpt with the episode's summary, chapters and quotes). Cite each result's `url`.
+- Who said something, or what was said about a subject: `search_transcripts`. Narrow with `show`, `episode`, `speaker`, `role` (host or guest) or `days` when the user names them; `search` has no filters.
 - A show by name: `list_shows` with a word from the name, then `get_show` for hosts, about text and the newest episodes.
 - A show's episodes: `list_episodes` (newest first, page with `offset`).
 - One episode: `get_episode` for show notes and chapters, `get_episode_summary` for a summary, takeaways and quotes, `search_transcripts` with `episode` for the moments in it. The tools don't return whole transcripts: when the user wants the full text, give them the `transcriptPage` link.

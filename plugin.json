@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "noise-podcasts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search what was said on podcasts and read shows, episodes, summaries, people, topics and trends from the Noise catalog at bringnoise.com. Read-only, no sign-in.",
   "author": {
     "name": "dLogos, Inc.",
@@ -29,7 +29,7 @@
       "interface": {
         "displayName": "Noise",
         "shortDescription": "Search what podcasts said",
-        "longDescription": "Ask about what was actually said on podcasts. Noise searches machine-written, speaker-labeled transcripts of the shows in the Noise catalog (bringnoise.com) and answers with the speaker, the show, the episode, the exact second and a link that plays from that moment.\n\nWhat you can do:\n- Find who said something on a podcast, by words or by meaning, and narrow it to a show, a speaker, hosts or guests, or recent days.\n- Read a show's details and newest episodes, an episode's show notes and chapters, or find the moments in one episode.\n- Get an episode summary with key takeaways, chapters and notable quotes.\n- Look up hosts and guests: a short sourced bio and the episodes they speak in, with one line from each.\n- Find shows similar to one you like.\n- See which topics podcasts are discussing this week and which stories are rising, with the earliest line in the Noise archive.\n- Check how much of the catalog is transcribed before you search.\n\nWho it is for: listeners, researchers, journalists, podcast hosts and producers, and anyone who wants to quote a podcast accurately.\n\nHow it works: 14 read-only tools over the public Noise catalog. They return moments, summaries and links, not whole transcripts; an episode's full transcript is on its bringnoise.com page. No account, no sign-in and no API key. Nothing you do here changes anything on Noise. Every result includes a bringnoise.com link and a cite line, so each answer can be checked at the source.\n\nLimitations: Transcripts are machine-written and speaker names are matched by AI, so words and names can be wrong; check the linked moment before relying on a quote. Coverage is limited to the shows Noise has transcribed, mostly English-language podcasts. Not every episode has a summary yet. Sponsor reads are left out. Topic and trend counts describe the Noise archive, not every podcast, and earliest means earliest in this archive. Use is rate limited per IP address.\n\nNoise is made by dLogos, Inc. Support: https://bringnoise.com/support",
+        "longDescription": "Ask about what was actually said on podcasts. Noise searches machine-written, speaker-labeled transcripts of the shows in the Noise catalog (bringnoise.com) and answers with the speaker, the show, the episode, the exact second and a link that plays from that moment.\n\nWhat you can do:\n- Research a question with search and fetch, the pair deep research uses: search finds moments, episodes, shows and people, fetch reads one of them, an excerpt with the summary and the link.\n- Find who said something on a podcast, by words or by meaning, and narrow it to a show, a speaker, hosts or guests, or recent days.\n- Read a show's details and newest episodes, an episode's show notes and chapters, or find the moments in one episode.\n- Get an episode summary with key takeaways, chapters and notable quotes.\n- Look up hosts and guests: a short sourced bio and the episodes they speak in, with one line from each.\n- Find shows similar to one you like.\n- See which topics podcasts are discussing this week and which stories are rising, with the earliest line in the Noise archive.\n- Check how much of the catalog is transcribed before you search.\n\nWho it is for: listeners, researchers, journalists, podcast hosts and producers, and anyone who wants to quote a podcast accurately.\n\nHow it works: 16 read-only tools over the public Noise catalog. They return moments, summaries and links, not whole transcripts; an episode's full transcript is on its bringnoise.com page. No account, no sign-in and no API key. Nothing you do here changes anything on Noise. Every result includes a bringnoise.com link and a cite line, so each answer can be checked at the source.\n\nLimitations: Transcripts are machine-written and speaker names are matched by AI, so words and names can be wrong; check the linked moment before relying on a quote. Coverage is limited to the shows Noise has transcribed, mostly English-language podcasts. Not every episode has a summary yet. Sponsor reads are left out. Topic and trend counts describe the Noise archive, not every podcast, and earliest means earliest in this archive. Use is rate limited per IP address.\n\nNoise is made by dLogos, Inc. Support: https://bringnoise.com/support",
         "developerName": "dLogos, Inc.",
         "category": "Education & Research",
         "capabilities": [
@@ -61,7 +61,7 @@
             {
               "description": "Find quotes on a subject across all transcribed podcasts",
               "prompt": "What have podcast guests said about sleep and caffeine? Quote a few of them with links.",
-              "tools_triggered": "search_transcripts",
+              "tools_triggered": "search_transcripts, or search and fetch",
               "expected_behavior": "Returns several verbatim transcript lines about sleep and caffeine, each with the speaker and role, the show, the episode, the timestamp and a bringnoise.com link that plays from that second. In testing on 2026-12-18 the results included Dr. Andy Galpin on The Diary Of A CEO with Steven Bartlett at 36:42. Notes that transcripts are machine-written."
             },
             {
@@ -112,7 +112,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "1.0.1: get_transcript is gone. The Noise server now has 14 read-only tools and returns moments, summaries and links, never a whole transcript. search_transcripts takes an optional episode, to find the moments in one episode, and get_episode and get_episode_summary link the episode's transcript page."
+        "release_notes": "1.0.2: two new read-only tools, search and fetch, the pair deep research looks for. search finds moments, episodes, shows and people; fetch reads one result: an excerpt, the summary and the link, never a whole transcript. 16 tools in all."
       }
     }
   }

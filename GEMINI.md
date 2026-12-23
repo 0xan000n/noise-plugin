@@ -1,9 +1,10 @@
 # Noise: podcast transcripts and catalog
 
-This extension connects the Noise MCP server (`https://api.bringnoise.com/mcp`). Its 14 tools read the public Noise podcast catalog at bringnoise.com. They are read-only. They never follow, vote, post or change anything. No key or sign-in is needed.
+This extension connects the Noise MCP server (`https://api.bringnoise.com/mcp`). Its 16 tools read the public Noise podcast catalog at bringnoise.com. They are read-only. They never follow, vote, post or change anything. No key or sign-in is needed.
 
 ## Pick the tool
 
+- A question to research: `search`, then `fetch` the results worth reading.
 - Who said something, or what was said about a subject: `search_transcripts`. Narrow with `show`, `episode`, `speaker`, `role` (host or guest) or `days`.
 - A show by name: `list_shows`, then `get_show`. Its episodes: `list_episodes`.
 - One episode: `get_episode` (show notes, chapters), `get_episode_summary` (summary, takeaways, quotes), `search_transcripts` with `episode` (the moments in it). For the full text give the `transcriptPage` link; no tool returns a whole transcript.

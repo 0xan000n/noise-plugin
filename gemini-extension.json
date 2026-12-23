@@ -1,6 +1,6 @@
 {
   "name": "noise-podcasts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search podcast transcripts, topics and trends; read shows, episodes and guests. Read-only, no key.",
   "mcpServers": {
     "noise": {

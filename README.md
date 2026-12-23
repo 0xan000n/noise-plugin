@@ -4,7 +4,7 @@ Search podcast transcripts, topics and trends; read shows, episodes and guests. 
 
 [Noise](https://bringnoise.com) is a podcast transcript and catalog product made by dLogos, Inc. It keeps speaker-labeled, time-coded transcripts of podcast episodes, with the shows, episodes, hosts and guests around them. This repository connects AI assistants to Noise through its remote MCP server, and adds a skill that tells the assistant which tool fits each question and how to quote the results.
 
-- MCP server: `https://api.bringnoise.com/mcp` (Streamable HTTP, no auth, 14 read-only tools)
+- MCP server: `https://api.bringnoise.com/mcp` (Streamable HTTP, no auth, 16 read-only tools)
 - MCP Registry name: `com.bringnoise/noise`
 - Docs: https://bringnoise.com/docs/mcp
 - REST API: https://bringnoise.com/docs ([OpenAPI 3.1](https://bringnoise.com/openapi.json), [apis.json](https://bringnoise.com/apis.json), [llms.txt](https://bringnoise.com/llms.txt))
@@ -13,10 +13,12 @@ Every answer carries a bringnoise.com link and a cite line, so each quote can be
 
 ## Tools
 
-All 14 tools are read-only. None of them follow, vote, post or change anything. They return moments, summaries and links, not whole transcripts: an episode's full transcript is on its bringnoise.com page, linked as `transcriptPage`.
+All 16 tools are read-only. None of them follow, vote, post or change anything. They return moments, summaries and links, not whole transcripts: an episode's full transcript is on its bringnoise.com page, linked as `transcriptPage`.
 
 | Tool | Title | What it does |
 | --- | --- | --- |
+| `search` | Search Noise | Search podcasts for a question, a subject or a name: moments that were said in episodes, whole episodes, shows and the people heard on them. With `fetch`, the pair ChatGPT's deep research uses. |
+| `fetch` | Read a search result | Read one result of `search`. A moment: the lines around it, with the episode's summary, chapters and quotes. An episode, a show or a person: what Noise has about it, with links. |
 | `search_transcripts` | Search podcast transcripts | Find moments in podcast episodes where something was said, by words and by meaning, across every show or inside one show or episode. |
 | `list_shows` | List podcast shows | Shows on Noise, optionally filtered by a word in the name, tagline, category, topics or host names. |
 | `get_show` | Get a podcast show | One show: hosts (with their person page when Noise has one), about text, category, topics, official links, how many episodes Noise has and the 10 newest with links. |
